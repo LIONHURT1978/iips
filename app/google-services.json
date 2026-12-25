@@ -1,26 +1,36 @@
 {
   "project_info": {
-    "project_number": "249238449836",
-    "project_id": "iips-a3518",
-    "storage_bucket": "iips-a3518.appspot.com"
+    "project_number": "1061397446428",
+    "project_id": "light-library-0tpdm",
+    "storage_bucket": "light-library-0tpdm.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:249238449836:android:8cd7167acf9bf65f6ab909",
+        "mobilesdk_app_id": "1:1061397446428:android:8aacb7c6240b9df73fc4d9",
         "android_client_info": {
           "package_name": "com.aistudio.iipgmanager.kqzmtw"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1061397446428-fkcsva8isa582knds09feft7vsai1a18.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyBAuKuDrT7EPclbUPRsrP3TXds-NUxV99w"
+          "current_key": "AIzaSyDV08dhE1vHw9gIhDcmNVPfztKXkXFpHMc"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1061397446428-fkcsva8isa582knds09feft7vsai1a18.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
