@@ -1,0 +1,200 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidDepartment(dept) {
+      return dept in ['CS', 'AI', 'CYBER', 'DATA', 'SE'];
+    }
+
+    function isValidDegreeProgram(prog) {
+      return prog in ['DIPLOMA', 'MASTER', 'PHD'];
+    }
+
+    // Student schema validation
+    function isValidStudent(data, userId) {
+      return data.userId == userId &&
+             data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+             data.studentCode is string && data.studentCode.size() >= 2 && data.studentCode.size() <= 30 &&
+             isValidDegreeProgram(data.degreeProgram) &&
+             isValidDepartment(data.department) &&
+             data.enrollmentYear is int && data.enrollmentYear >= 2000 && data.enrollmentYear <= 2100 &&
+             data.studentStatus in ['ACTIVE', 'RESEARCH', 'DEFERRED', 'GRADUATED'] &&
+             isOptionalString(data, 'email', 120) &&
+             isOptionalString(data, 'phone', 30) &&
+             isOptionalString(data, 'thesisTitle', 200) &&
+             isOptionalString(data, 'supervisor', 100) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // Lecture schema validation
+    function isValidLecture(data, userId) {
+      return data.userId == userId &&
+             data.courseTitle is string && data.courseTitle.size() >= 2 && data.courseTitle.size() <= 120 &&
+             data.courseCode is string && data.courseCode.size() >= 2 && data.courseCode.size() <= 20 &&
+             data.professorName is string && data.professorName.size() >= 2 && data.professorName.size() <= 100 &&
+             isValidDepartment(data.department) &&
+             isValidDegreeProgram(data.degreeProgram) &&
+             data.dayOfWeek in ['SUN', 'MON', 'TUE', 'WED', 'THU', 'SAT'] &&
+             data.startTime is string && data.startTime.size() >= 3 && data.startTime.size() <= 10 &&
+             data.endTime is string && data.endTime.size() >= 3 && data.endTime.size() <= 10 &&
+             data.hallName is string && data.hallName.size() >= 1 && data.hallName.size() <= 60 &&
+             data.semester is string && data.semester.size() >= 1 && data.semester.size() <= 40 &&
+             data.creditHours is int && data.creditHours >= 1 && data.creditHours <= 12 &&
+             isOptionalString(data, 'notes', 300) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // Academic result schema validation
+    function isValidResult(data, userId) {
+      return data.userId == userId &&
+             isValidId(data.studentId) &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 100 &&
+             data.studentCode is string && data.studentCode.size() >= 1 && data.studentCode.size() <= 30 &&
+             isValidId(data.lectureId) &&
+             data.courseTitle is string && data.courseTitle.size() >= 1 && data.courseTitle.size() <= 120 &&
+             data.courseCode is string && data.courseCode.size() >= 1 && data.courseCode.size() <= 20 &&
+             data.semester is string && data.semester.size() >= 1 && data.semester.size() <= 40 &&
+             data.creditHours is int && data.creditHours >= 1 && data.creditHours <= 12 &&
+             data.courseworkScore is number && data.courseworkScore >= 0 && data.courseworkScore <= 50 &&
+             data.finalExamScore is number && data.finalExamScore >= 0 && data.finalExamScore <= 50 &&
+             data.totalScore is number && data.totalScore >= 0 && data.totalScore <= 100 &&
+             data.gradeLabel in ['EXCELLENT', 'VERY_GOOD', 'GOOD', 'MEDIUM', 'PASS', 'FAIL'] &&
+             data.passed is bool &&
+             data.attempt in ['FIRST', 'SECOND'] &&
+             isOptionalString(data, 'remarks', 200) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // Attendance record schema validation
+    function isValidAttendance(data, userId) {
+      return data.userId == userId &&
+             isValidId(data.lectureId) &&
+             isValidId(data.studentId) &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 100 &&
+             data.sessionDate is string && data.sessionDate.size() >= 8 && data.sessionDate.size() <= 16 &&
+             data.status in ['PRESENT', 'ABSENT', 'EXCUSED'] &&
+             isOptionalString(data, 'note', 150) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      // Students subcollection
+      match /students/{studentId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(studentId);
+        allow create: if isOwner(userId) &&
+                         isValidId(studentId) &&
+                         incoming().keys().hasAll(['userId', 'fullName', 'studentCode', 'degreeProgram', 'department', 'enrollmentYear', 'studentStatus', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'fullName', 'studentCode', 'degreeProgram', 'department', 'enrollmentYear', 'studentStatus', 'email', 'phone', 'thesisTitle', 'supervisor', 'createdAt', 'updatedAt']) &&
+                         isValidStudent(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(studentId) &&
+                         isValidStudent(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'studentCode', 'degreeProgram', 'department', 'enrollmentYear', 'studentStatus', 'email', 'phone', 'thesisTitle', 'supervisor', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(studentId);
+      }
+
+      // Lectures subcollection
+      match /lectures/{lectureId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(lectureId);
+        allow create: if isOwner(userId) &&
+                         isValidId(lectureId) &&
+                         incoming().keys().hasAll(['userId', 'courseTitle', 'courseCode', 'professorName', 'department', 'degreeProgram', 'dayOfWeek', 'startTime', 'endTime', 'hallName', 'semester', 'creditHours', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'courseTitle', 'courseCode', 'professorName', 'department', 'degreeProgram', 'dayOfWeek', 'startTime', 'endTime', 'hallName', 'semester', 'creditHours', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidLecture(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(lectureId) &&
+                         isValidLecture(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['courseTitle', 'courseCode', 'professorName', 'department', 'degreeProgram', 'dayOfWeek', 'startTime', 'endTime', 'hallName', 'semester', 'creditHours', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(lectureId);
+      }
+
+      // Academic results subcollection
+      match /results/{resultId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(resultId);
+        allow create: if isOwner(userId) &&
+                         isValidId(resultId) &&
+                         incoming().keys().hasAll(['userId', 'studentId', 'studentName', 'studentCode', 'lectureId', 'courseTitle', 'courseCode', 'semester', 'creditHours', 'courseworkScore', 'finalExamScore', 'totalScore', 'gradeLabel', 'passed', 'attempt', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'studentId', 'studentName', 'studentCode', 'lectureId', 'courseTitle', 'courseCode', 'semester', 'creditHours', 'courseworkScore', 'finalExamScore', 'totalScore', 'gradeLabel', 'passed', 'attempt', 'remarks', 'createdAt', 'updatedAt']) &&
+                         isValidResult(incoming(), userId) &&
+                         exists(/databases/$(database)/documents/users/$(userId)/students/$(incoming().studentId)) &&
+                         exists(/databases/$(database)/documents/users/$(userId)/lectures/$(incoming().lectureId));
+        allow update: if isOwner(userId) &&
+                         isValidId(resultId) &&
+                         isValidResult(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().studentId == existing().studentId &&
+                         incoming().lectureId == existing().lectureId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'studentCode', 'courseTitle', 'courseCode', 'semester', 'creditHours', 'courseworkScore', 'finalExamScore', 'totalScore', 'gradeLabel', 'passed', 'attempt', 'remarks', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(resultId);
+      }
+
+      // Attendance subcollection
+      match /attendance/{attendanceId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(attendanceId);
+        allow create: if isOwner(userId) &&
+                         isValidId(attendanceId) &&
+                         incoming().keys().hasAll(['userId', 'lectureId', 'studentId', 'studentName', 'sessionDate', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'lectureId', 'studentId', 'studentName', 'sessionDate', 'status', 'note', 'createdAt', 'updatedAt']) &&
+                         isValidAttendance(incoming(), userId) &&
+                         exists(/databases/$(database)/documents/users/$(userId)/students/$(incoming().studentId)) &&
+                         exists(/databases/$(database)/documents/users/$(userId)/lectures/$(incoming().lectureId));
+        allow update: if isOwner(userId) &&
+                         isValidId(attendanceId) &&
+                         isValidAttendance(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().studentId == existing().studentId &&
+                         incoming().lectureId == existing().lectureId &&
+                         incoming().sessionDate == existing().sessionDate &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'status', 'note', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(attendanceId);
+      }
+    }
+  }
+}

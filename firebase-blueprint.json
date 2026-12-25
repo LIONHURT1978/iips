@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Postgraduate Student",
+      "description": "A postgraduate student enrolled at the Informatics Institute for Postgraduate Studies.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "fullName": { "type": "string", "description": "Full Arabic or English name of the student." },
+        "studentCode": { "type": "string", "description": "Unique university student identifier." },
+        "degreeProgram": { "type": "string", "enum": ["DIPLOMA", "MASTER", "PHD"], "description": "Postgraduate degree track." },
+        "department": { "type": "string", "enum": ["CS", "AI", "CYBER", "DATA", "SE"], "description": "Academic department code." },
+        "enrollmentYear": { "type": "integer", "description": "Year of enrollment." },
+        "studentStatus": { "type": "string", "enum": ["ACTIVE", "RESEARCH", "DEFERRED", "GRADUATED"], "description": "Current academic status." },
+        "email": { "type": "string", "description": "Optional email address." },
+        "phone": { "type": "string", "description": "Optional phone number." },
+        "thesisTitle": { "type": "string", "description": "Optional thesis or research project title." },
+        "supervisor": { "type": "string", "description": "Optional academic supervisor name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "fullName", "studentCode", "degreeProgram", "department", "enrollmentYear", "studentStatus", "createdAt", "updatedAt"]
+    },
+    "Lecture": {
+      "title": "Lecture",
+      "description": "A scheduled postgraduate course lecture or lab session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "courseTitle": { "type": "string", "description": "Course or lecture title." },
+        "courseCode": { "type": "string", "description": "Academic course code." },
+        "professorName": { "type": "string", "description": "Lecturer or professor full name." },
+        "department": { "type": "string", "enum": ["CS", "AI", "CYBER", "DATA", "SE"], "description": "Academic department code." },
+        "degreeProgram": { "type": "string", "enum": ["DIPLOMA", "MASTER", "PHD"], "description": "Target degree track." },
+        "dayOfWeek": { "type": "string", "enum": ["SUN", "MON", "TUE", "WED", "THU", "SAT"], "description": "Scheduled weekday." },
+        "startTime": { "type": "string", "description": "Lecture start time string (e.g., 09:00)." },
+        "endTime": { "type": "string", "description": "Lecture end time string (e.g., 11:00)." },
+        "hallName": { "type": "string", "description": "Lecture hall or laboratory name." },
+        "semester": { "type": "string", "description": "Academic semester label." },
+        "creditHours": { "type": "integer", "description": "Course credit hours." },
+        "notes": { "type": "string", "description": "Optional syllabus or session notes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "courseTitle", "courseCode", "professorName", "department", "degreeProgram", "dayOfWeek", "startTime", "endTime", "hallName", "semester", "creditHours", "createdAt", "updatedAt"]
+    },
+    "AcademicResult": {
+      "title": "Academic Result",
+      "description": "Recorded exam and coursework result for a student in a course.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "studentId": { "type": "string", "description": "Referenced student document ID." },
+        "studentName": { "type": "string", "description": "Denormalized student name." },
+        "studentCode": { "type": "string", "description": "Denormalized student code." },
+        "lectureId": { "type": "string", "description": "Referenced lecture document ID." },
+        "courseTitle": { "type": "string", "description": "Denormalized course title." },
+        "courseCode": { "type": "string", "description": "Denormalized course code." },
+        "semester": { "type": "string", "description": "Academic semester label." },
+        "creditHours": { "type": "integer", "description": "Course credit hours." },
+        "courseworkScore": { "type": "number", "description": "Coursework score (0 to 50)." },
+        "finalExamScore": { "type": "number", "description": "Final exam score (0 to 50)." },
+        "totalScore": { "type": "number", "description": "Total score (0 to 100)." },
+        "gradeLabel": { "type": "string", "enum": ["EXCELLENT", "VERY_GOOD", "GOOD", "MEDIUM", "PASS", "FAIL"], "description": "Computed academic grade tier." },
+        "passed": { "type": "boolean", "description": "Whether the student passed the course." },
+        "attempt": { "type": "string", "enum": ["FIRST", "SECOND"], "description": "Exam sitting attempt." },
+        "remarks": { "type": "string", "description": "Optional grading remarks." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "studentId", "studentName", "studentCode", "lectureId", "courseTitle", "courseCode", "semester", "creditHours", "courseworkScore", "finalExamScore", "totalScore", "gradeLabel", "passed", "attempt", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "Attendance Record",
+      "description": "Student attendance status for a specific lecture date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "lectureId": { "type": "string", "description": "Referenced lecture document ID." },
+        "studentId": { "type": "string", "description": "Referenced student document ID." },
+        "studentName": { "type": "string", "description": "Denormalized student name." },
+        "sessionDate": { "type": "string", "description": "Session date string in YYYY-MM-DD format." },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "EXCUSED"], "description": "Attendance status." },
+        "note": { "type": "string", "description": "Optional note about the attendance record." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "lectureId", "studentId", "studentName", "sessionDate", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Per-user isolated postgraduate student records."
+    },
+    "/users/{userId}/lectures/{lectureId}": {
+      "schema": { "$ref": "#/entities/Lecture" },
+      "description": "Per-user isolated lecture and course schedule records."
+    },
+    "/users/{userId}/results/{resultId}": {
+      "schema": { "$ref": "#/entities/AcademicResult" },
+      "description": "Per-user isolated academic exam and coursework results."
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Per-user isolated lecture attendance records."
+    }
+  }
+}

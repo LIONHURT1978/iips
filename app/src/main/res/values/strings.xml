@@ -1,0 +1,175 @@
+<resources>
+    <string name="app_name">معهد المعلوماتية</string>
+    <string name="institute_full_name">معهد المعلوماتية للدراسات العليا</string>
+    <string name="institute_tagline">نظام إدارة الطلاب والمحاضرات والنتائج الأكاديمية</string>
+    <string name="auth_subtitle">سجّل الدخول بحساب Google للمتابعة إلى لوحة الإدارة الأكاديمية وحفظ بيانات المعهد سحابياً بأمان.</string>
+    <string name="sign_in_with_google">تسجيل الدخول بحساب Google</string>
+    <string name="sign_in_error_generic">تعذر تسجيل الدخول، يُرجى المحاولة مرة أخرى.</string>
+    <string name="sign_in_cancelled">تم إلغاء تسجيل الدخول.</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="confirm_sign_out_title">تأكيد تسجيل الخروج</string>
+    <string name="confirm_sign_out_message">هل ترغب في تسجيل الخروج من لوحة إدارة المعهد؟ ستبقى كافة البيانات محفوظة بأمان.</string>
+
+    <!-- Navigation tabs -->
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_students">الطلاب</string>
+    <string name="nav_lectures">المحاضرات</string>
+    <string name="nav_results">النتائج</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_welcome">مرحباً</string>
+    <string name="dashboard_academic_term">العام الدراسي ٢٠٢٦ – ٢٠٢٧</string>
+    <string name="metric_students">إجمالي الطلاب</string>
+    <string name="metric_lectures">المحاضرات</string>
+    <string name="metric_results">النتائج المرصودة</string>
+    <string name="metric_pass_rate">نسبة النجاح</string>
+    <string name="metric_avg_gpa">المعدل العام</string>
+    <string name="section_quick_actions">إجراءات سريعة</string>
+    <string name="action_add_student">إضافة طالب</string>
+    <string name="action_add_lecture">إضافة محاضرة</string>
+    <string name="action_add_result">رصد نتيجة</string>
+    <string name="section_today_lectures">جدول المحاضرات اليوم</string>
+    <string name="section_program_distribution">توزيع الطلاب حسب البرنامج</string>
+    <string name="section_department_overview">توزيع الأقسام العلمية</string>
+    <string name="section_recent_results">أحدث النتائج الأكاديمية</string>
+    <string name="empty_today_lectures">لا توجد محاضرات مجدولة لليوم</string>
+    <string name="empty_recent_results">لم يتم رصد نتائج أكاديمية بعد</string>
+
+    <!-- Programs & Departments -->
+    <string name="program_diploma">دبلوم عالٍ</string>
+    <string name="program_master">ماجستير</string>
+    <string name="program_phd">دكتوراه</string>
+    <string name="dept_cs">علوم الحاسوب</string>
+    <string name="dept_ai">الذكاء الاصطناعي</string>
+    <string name="dept_cyber">الأمن السيبراني</string>
+    <string name="dept_data">علوم البيانات</string>
+    <string name="dept_se">هندسة البرمجيات</string>
+    <string name="filter_all">الكل</string>
+
+    <!-- Student Status -->
+    <string name="status_active">مستمر</string>
+    <string name="status_research">مرحلة البحث</string>
+    <string name="status_deferred">مؤجل</string>
+    <string name="status_graduated">متخرج</string>
+
+    <!-- Days of week -->
+    <string name="day_sat">السبت</string>
+    <string name="day_sun">الأحد</string>
+    <string name="day_mon">الإثنين</string>
+    <string name="day_tue">الثلاثاء</string>
+    <string name="day_wed">الأربعاء</string>
+    <string name="day_thu">الخميس</string>
+
+    <!-- Grades & Attempts -->
+    <string name="grade_excellent">امتياز</string>
+    <string name="grade_very_good">جيد جداً</string>
+    <string name="grade_good">جيد</string>
+    <string name="grade_medium">متوسط</string>
+    <string name="grade_pass">مقبول</string>
+    <string name="grade_fail">راسب</string>
+    <string name="attempt_first">الدور الأول</string>
+    <string name="attempt_second">الدور الثاني</string>
+
+    <!-- Attendance -->
+    <string name="att_present">حاضر</string>
+    <string name="att_absent">غائب</string>
+    <string name="att_excused">مجاز</string>
+
+    <!-- Students Screen -->
+    <string name="students_title">إدارة الطلاب</string>
+    <string name="students_search_hint">ابحث بالاسم أو الرقم الجامعي...</string>
+    <string name="students_empty_title">لا يوجد طلاب مسجلون</string>
+    <string name="students_empty_body">ابدأ بإضافة طلاب الدراسات العليا لتنظيم ملفاتهم وبرامجهم الأكاديمية.</string>
+    <string name="student_add_title">إضافة طالب جديد</string>
+    <string name="student_edit_title">تعديل بيانات الطالب</string>
+    <string name="student_detail_title">الملف الأكاديمي للطالب</string>
+    <string name="field_full_name">الاسم الكامل</string>
+    <string name="field_student_code">الرقم الجامعي</string>
+    <string name="field_degree_program">البرنامج الدراسي</string>
+    <string name="field_department">القسم العلمي</string>
+    <string name="field_enrollment_year">سنة القبول</string>
+    <string name="field_student_status">الحالة الدراسية</string>
+    <string name="field_email">البريد الإلكتروني (اختياري)</string>
+    <string name="field_phone">رقم الهاتف (اختياري)</string>
+    <string name="field_thesis_title">عنوان الرسالة / الأطروحة (اختياري)</string>
+    <string name="field_supervisor">اسم المشرف (اختياري)</string>
+    <string name="student_results_section">سجل النتائج الأكاديمية</string>
+    <string name="student_gpa_label">المعدل التراكمي</string>
+    <string name="student_credits_label">الوحدات المنجزة</string>
+
+    <!-- Lectures Screen -->
+    <string name="lectures_title">إدارة المحاضرات</string>
+    <string name="lectures_search_hint">ابحث باسم المادة أو الأستاذ...</string>
+    <string name="lectures_empty_title">لا توجد محاضرات مجدولة</string>
+    <string name="lectures_empty_body">أضف المحاضرات والمقررات الدراسية لتنظيم الجدول الأسبوعي ومتابعة الحضور.</string>
+    <string name="lecture_add_title">إضافة محاضرة جديدة</string>
+    <string name="lecture_edit_title">تعديل بيانات المحاضرة</string>
+    <string name="lecture_detail_title">تفاصيل المحاضرة والحضور</string>
+    <string name="field_course_title">اسم المادة / المحاضرة</string>
+    <string name="field_course_code">رمز المقرر</string>
+    <string name="field_professor">اسم الأستاذ المحاضر</string>
+    <string name="field_day_of_week">يوم المحاضرة</string>
+    <string name="field_start_time">وقت البدء</string>
+    <string name="field_end_time">وقت الانتهاء</string>
+    <string name="field_hall_name">القاعة / المختبر</string>
+    <string name="field_semester">الفصل الدراسي</string>
+    <string name="field_credit_hours">عدد الوحدات</string>
+    <string name="field_notes">ملاحظات (اختياري)</string>
+    <string name="attendance_section_title">تسجيل الحضور والغياب</string>
+    <string name="attendance_date_label">تاريخ الجلسة</string>
+    <string name="attendance_no_students">أضف طلاباً في القسم أولاً لتسجيل حضورهم في هذه المحاضرة.</string>
+
+    <!-- Results Screen -->
+    <string name="results_title">النتائج الأكاديمية</string>
+    <string name="results_search_hint">ابحث باسم الطالب أو المادة...</string>
+    <string name="results_empty_title">لا توجد نتائج مرصودة</string>
+    <string name="results_empty_body">قم برصد درجات السعي والامتحان النهائي لحساب التقدير والمعدل تلقائياً.</string>
+    <string name="result_add_title">رصد نتيجة أكاديمية</string>
+    <string name="result_edit_title">تعديل النتيجة الأكاديمية</string>
+    <string name="result_need_prereq">يجب إضافة طالب واحد ومحاضرة واحدة على الأقل قبل رصد النتائج.</string>
+    <string name="field_select_student">اختر الطالب</string>
+    <string name="field_select_lecture">اختر المادة / المحاضرة</string>
+    <string name="field_coursework_score">درجة السعي (من 50)</string>
+    <string name="field_final_exam_score">الامتحان النهائي (من 50)</string>
+    <string name="field_attempt">الدور الامتحاني</string>
+    <string name="field_remarks">ملاحظات (اختياري)</string>
+    <string name="result_total_label">المجموع النهائي</string>
+    <string name="result_status_passed">ناجح</string>
+    <string name="result_status_failed">راسب</string>
+    <string name="filter_passed">ناجح</string>
+    <string name="filter_failed">راسب</string>
+    <string name="tab_records">السجلات</string>
+    <string name="tab_analytics">الإحصائيات</string>
+
+    <!-- Common Actions & Dialogs -->
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_close">إغلاق</string>
+    <string name="confirm_delete_title">تأكيد الحذف</string>
+    <string name="confirm_delete_student">هل أنت متأكد من حذف سجل الطالب؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="confirm_delete_lecture">هل أنت متأكد من حذف هذه المحاضرة؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="confirm_delete_result">هل أنت متأكد من حذف هذه النتيجة الأكاديمية؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="error_loading_data">حدث خطأ أثناء تحميل البيانات.</string>
+    <string name="error_saving_data">تعذر حفظ التغييرات، تأكد من الاتصال بالإنترنت.</string>
+    <string name="error_deleting_data">تعذر حذف السجل.</string>
+    <string name="validation_required_fields">يُرجى تعبئة كافة الحقول المطلوبة بشكل صحيح.</string>
+    <string name="validation_score_range">يجب أن تكون درجة السعي والامتحان بين 0 و 50.</string>
+    <string name="validation_year_range">سنة القبول يجب أن تكون بين 2000 و 2100.</string>
+    <string name="validation_credit_range">عدد الوحدات يجب أن يكون بين 1 و 12.</string>
+    <string name="validation_name_length">الاسم يجب أن يكون بين حرفين و 100 حرف.</string>
+    <string name="saved_successfully">تم الحفظ بنجاح</string>
+    <string name="deleted_successfully">تم الحذف بنجاح</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_institute_banner">صورة مبنى معهد المعلوماتية للدراسات العليا</string>
+    <string name="cd_auth_crest">شعار معهد المعلوماتية للدراسات العليا</string>
+    <string name="cd_clear_search">مسح البحث</string>
+    <string name="cd_student_avatar">أيقونة الطالب</string>
+    <string name="cd_lecture_icon">أيقونة المحاضرة</string>
+    <string name="cd_result_icon">أيقونة النتيجة</string>
+    <string name="cd_account_menu">حساب المشرف</string>
+</resources>
