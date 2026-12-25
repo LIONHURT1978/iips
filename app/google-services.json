@@ -12,7 +12,20 @@
           "package_name": "com.aistudio.iipgmanager.kqzmtw"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "249238449836-2km9fqo82e03tjaa3f3tbu1l7p5kt37b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.iipgmanager.kqzmtw",
+            "certificate_hash": "43cf1fb51383cd54d79a77f1057a6fd8fc86c4ef"
+          }
+        },
+        {
+          "client_id": "249238449836-c66thscqgkl329k5u27fgs6ph25bo0el.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBAuKuDrT7EPclbUPRsrP3TXds-NUxV99w"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "249238449836-c66thscqgkl329k5u27fgs6ph25bo0el.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
