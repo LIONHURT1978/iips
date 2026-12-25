@@ -24,7 +24,16 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Generate debug signing keystore
+      # Keep the same debug signing key across builds so Firebase SHA fingerprints stay stable.
+      - name: Restore stable debug signing keystore
+        id: signing-key-cache
+        uses: actions/cache@v4
+        with:
+          path: debug.keystore
+          key: iips-debug-signing-keystore-v1
+
+      - name: Generate debug signing keystore (first build only)
+        if: steps.signing-key-cache.outputs.cache-hit != 'true'
         run: |
           keytool -genkeypair -v \
             -keystore debug.keystore \
