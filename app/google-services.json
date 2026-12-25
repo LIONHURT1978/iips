@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "249238449836-e4kbroch8lnscktr27l3tkfqlis11uah.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.iipgmanager.kqzmtw",
+            "certificate_hash": "1db426219dce5181a24b8bf73ac63f7a88101cf7"
+          }
+        },
+        {
           "client_id": "249238449836-c66thscqgkl329k5u27fgs6ph25bo0el.apps.googleusercontent.com",
           "client_type": 3
         }
